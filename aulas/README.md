@@ -1,0 +1,114 @@
+# 📚 Aulas
+
+Slides das aulas em PDF. Esta pasta cresce aos poucos: cada aula só aparece aqui depois de ministrada.
+
+| Aula | Tema | Seções | Slides | Atividades para fixar |
+|------|------|--------|--------|-----------------------|
+| 1 | Introdução ao C++ I | 1.1 a 1.3 | [Aula_01_Modulo08_Cpp.pdf](aula-01/Aula_01_Modulo08_Cpp.pdf) | [`unidade-01/`](../unidade-01/exercicios.md): nível fácil (F1 a F5) |
+| 2 | Introdução ao C++ II | 1.4 a 1.6 | [Aula_02_Modulo08_Cpp.pdf](aula-02/Aula_02_Modulo08_Cpp.pdf) | [`unidade-01/`](../unidade-01/exercicios.md): níveis intermediário e difícil (I1 a I5, D1 a D5) |
+| 5 | Funções e ponteiros I | 3.1 a 3.4 | [Aula_05_Modulo08_Cpp.pdf](aula-05/Aula_05_Modulo08_Cpp.pdf) | [`unidade-03/`](../unidade-03/exercicios.md): F1, F2, F4, I2 e I3 |
+| 6 | Funções e ponteiros II | 3.5 a 3.8 | [Aula_06_Modulo08_Cpp.pdf](aula-06/Aula_06_Modulo08_Cpp.pdf) | [`unidade-03/`](../unidade-03/exercicios.md): F3, F5, I1, I4, I5 e D1 a D5 |
+
+As Aulas 1 e 2 formam a **unidade 1**; as Aulas 5 e 6 formam a **unidade 3**. As atividades das unidades 2 e 3 já estão liberadas; os slides das demais aulas (inclusive as Aulas 3 e 4, da unidade 2) entram nesta pasta depois de cada aula.
+
+## Aula 1 – Introdução ao C++ I
+
+- **1.1 História e evolução do C++:** da linguagem *C with Classes* (1979) ao C++ (1983) e ao padrão C++17, que usamos no curso.
+- **1.2 Ambiente de desenvolvimento:** editor, compilador e depurador; como conferir a instalação (`g++ --version`) e compilar com `g++ -std=c++17 -Wall -Wextra main.cpp -o programa`. O passo a passo de instalação está em [`unidade-01/INSTALACAO-DO-COMPILADOR.md`](../unidade-01/INSTALACAO-DO-COMPILADOR.md).
+- **1.3 Variáveis e identificadores:** declarar e inicializar (`int x{0};`), escolher o tipo adequado e usar os operadores (`=` atribui, `==` compara; `/` entre inteiros é divisão inteira).
+- **Exemplos 1 a 3:** primeiro programa completo, declaração e inicialização, expressões aritméticas.
+- **Atividades 1 a 3 (feitas em sala):** instalação e compilação, variáveis e tipos, operadores.
+
+## Aula 2 – Introdução ao C++ II
+
+- **1.4 Entrada e saída com `iostream`:** `std::cin`, `std::cout` e `std::cerr`; verificar se a leitura funcionou antes de usar o valor (`if (!(std::cin >> idade))`); ler frases com `std::getline` e cuidar do que sobra no *buffer* (`std::cin >> std::ws`).
+- **1.5 Comentários e documentação:** comentar o motivo, não repetir a instrução; cabeçalho com objetivo, entradas, saídas e instruções de compilação.
+- **1.6 Prática e síntese da unidade.**
+- **Exemplos 4 a 6:** leitura de idade com validação, nome completo com `getline`, comentários úteis.
+- **Atividades 4 e 5 (feitas em sala):** entrada e saída formatada (`<iomanip>`, `std::fixed` e `std::setprecision`) e documentação de um programa anterior.
+- **Projeto integrador:** *Calculadora de consumo* (produto, preço, quantidade e desconto, com validação e resumo da compra). Na lista de atividades é a **D1**.
+
+## Aula 5 – Funções e ponteiros I
+
+- **3.1 Definição e chamada de funções:** protótipo (declaração), definição e chamada; `void` para funções que só executam uma ação.
+- **3.2 Parâmetros e retorno:** parâmetro (na assinatura) × argumento (na chamada); `return` e tipo de retorno.
+- **3.3 Passagem por valor e por referência:** cópia × o próprio objeto; as três formas de passar um argumento (valor, `T&` e `const T&`) e as mensagens reais do compilador quando se usa a errada.
+- **3.4 Ponteiros e endereços:** `int*`, `&`, `*` e `nullptr`; quiz de rastreio de memória (valor apontado × endereço guardado); ponteiros como parâmetros de função; armadilhas (ponteiro não inicializado, `nullptr` desreferenciado e ponteiro pendurado), com um aviso real do `g++`.
+- **Exemplos 15 a 18, 18B e 18C:** declaração, definição e chamada; retorno × `void`; valor × referência; endereço e desreferenciação; `trocar` com ponteiros; validação de `nullptr`.
+- **Atividades 1 e 2 (feitas em sala):** funções de soma, subtração, multiplicação e divisão (com divisor zero) e troca de valores por valor × por referência. Fecha com um exercício rápido de declaração e desreferenciação de ponteiros.
+
+## Aula 6 – Funções e ponteiros II
+
+- **3.5 Aritmética de ponteiros em arrays:** `p + 1` avança um elemento (não um byte); `*(p + i)` equivale a `p[i]`; `p - v` dá a distância em elementos; o acesso só vale dentro do array. Quiz com resposta em diagrama de memória e arrays em funções (ponteiro + tamanho, `const int*` para só ler).
+- **3.6 Memória dinâmica:** `new[]` cria e `delete[]` libera; `nullptr` depois de liberar; leitura de notas com tamanho conhecido só na execução; vazamento de memória (relatório real do `g++ -fsanitize=address`) e comparação com `std::vector`, que se libera sozinho.
+- **3.7 Recursão:** caso-base e progressão; fatorial recursivo, chamadas empilhadas e o limite do `unsigned long long` (0 a 20).
+- **Exemplos 19, 19B, 20, 20B e 21:** percorrer um array por ponteiro, arrays em funções, `new[]`/`delete[]`, notas com memória dinâmica e fatorial recursivo.
+- **Atividades 3 a 5 (feitas em sala):** ponteiros e arrays, memória dinâmica (com a versão em `std::vector`) e recursividade (fatorial recursivo × iterativo).
+- **Projeto integrador:** *Análise de notas* (funções, referência, ponteiros e memória dinâmica; versão com array dinâmico e versão com `std::vector`). Na lista de atividades é a **D1**. Fecha com a síntese da unidade.
+
+## Depois da aula
+
+As atividades de fixação estão em [`unidade-01/exercicios.md`](../unidade-01/exercicios.md).
+
+### Depois da Aula 1: nível fácil
+
+| Atividade | Combina com |
+|-----------|-------------|
+| 🟢 F1 – Primeiro programa, compilado com avisos | Atividade 1 da aula |
+| 🟢 F2 – Variáveis e tipos: ficha de matrícula | Atividade 2 da aula |
+| 🟢 F3 – Operadores aritméticos e divisão por zero | Atividade 3 da aula |
+| 🟢 F4 – Conversor de temperatura | Seções 1.3 (tipos) e operadores; atenção à divisão inteira |
+| 🟢 F5 – Troca de variáveis: achando o defeito | Seção 1.3 (atribuição); o enunciado apresenta o `std::swap` |
+
+### Depois da Aula 2: níveis intermediário e difícil
+
+| Atividade | Combina com |
+|-----------|-------------|
+| 🟡 I1 – Média de notas com formatação | Atividade 4 da aula (`std::fixed` e `std::setprecision`) |
+| 🟡 I2 – Refatorando para ficar legível | Atividade 5 da aula (nomes claros e cabeçalho) |
+| 🟡 I3 – Cadastro rápido: o bug do `getline` | Exemplo 5 (`getline` e o *buffer*) |
+| 🟡 I4 – Calculadora de IMC com validação | Exemplo 4 (validar a leitura) e formatação da saída |
+| 🟡 I5 – Explorando tipos: tamanhos e limites | Seção 1.3 (tipos); o enunciado apresenta `sizeof` e `std::numeric_limits` |
+| 🔴 D1 – Projeto da unidade: Calculadora de consumo | Projeto integrador da aula |
+| 🔴 D2 – Nota fiscal alinhada | Seções 1.4 e 1.6; o enunciado apresenta `std::setw`, `std::left` e `std::right` |
+| 🔴 D3 – Conversão encadeada de unidades | Operadores (Aula 1) e formatação da saída |
+| 🔴 D4 – Dinheiro sem surpresa | Precisão do `double` (Aula 1) e formatação da saída |
+| 🔴 D5 – Relógio: segundos para dias, horas, minutos e segundos | Divisão inteira e resto; o enunciado apresenta `std::setfill` e `std::setw` |
+
+### Depois da Aula 5: unidade 3
+
+As atividades estão em [`unidade-03/exercicios.md`](../unidade-03/exercicios.md).
+
+| Atividade | Combina com |
+|-----------|-------------|
+| 🟢 F1 – Calculadora organizada em funções | Atividade 1 da aula (protótipo, definição e chamada) |
+| 🟢 F2 – Trocar dois valores: por valor ou por referência? | Atividade 2 da aula e Exemplo 17 |
+| 🟢 F4 – Funções com retorno e funções `void` | Seção 3.2 e Exemplo 16 |
+| 🟡 I2 – Estatísticas devolvidas por referência | Seção 3.3 (`const T&` para entrada e `T&` para saída) |
+| 🟡 I3 – Funções que recebem e devolvem ponteiros | Exemplos 18B e 18C (ponteiros como parâmetros e `nullptr`) |
+
+### Depois da Aula 6: unidade 3
+
+| Atividade | Combina com |
+|-----------|-------------|
+| 🟢 F3 – Percorrendo um array por índice e por ponteiro | Atividade 3 da aula e Exemplo 19 |
+| 🟢 F5 – Fatorial recursivo e iterativo | Atividade 5 da aula e Exemplo 21 |
+| 🟡 I1 – Array dinâmico com `new[]` e depois `std::vector` | Atividade 4 da aula e Exemplo 20B |
+| 🟡 I4 – Fibonacci recursivo e o custo das chamadas | Seção 3.7 (recursão e caso-base) |
+| 🟡 I5 – Inverter um array com dois ponteiros | Seção 3.5 (aritmética de ponteiros) e Exemplo 19B |
+| 🔴 D1 – Projeto da unidade: Análise de notas da turma | Projeto integrador da aula |
+| 🔴 D2 – Busca binária recursiva e iterativa | Seções 3.5 e 3.7 (faixas de um array e recursão) |
+| 🔴 D3 – Matriz dinâmica e sua transposta | Seção 3.6 (`new`/`delete[]`) |
+| 🔴 D4 – Torre de Hanói | Seção 3.7 (recursão com duas chamadas) |
+| 🔴 D5 – Mini-biblioteca de strings C com ponteiros | Seção 3.5 (ponteiros e aritmética em `char*`) |
+
+## Como trazer as aulas novas para a sua cópia
+
+Quando o professor avisar que há aula nova, na sua cópia do repositório:
+
+```bash
+git fetch professor
+git checkout professor/main -- aulas
+```
+
+Detalhes (inclusive como configurar o remoto `professor`) em [COMO-OBTER-AS-ATIVIDADES.md](../COMO-OBTER-AS-ATIVIDADES.md).
